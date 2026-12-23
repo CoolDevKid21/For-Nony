@@ -1,0 +1,71 @@
+/* Tokens: print-stock plum ink, blush paper, one thread-rose accent. Type: Pagella (reading), Chorus (names), Cursor (labels). */
+@font-face { font-family: "Pagella"; src: url("pagella-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Pagella"; src: url("pagella-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Pagella"; src: url("pagella-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Chorus"; src: url("chorus-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cursor"; src: url("cursor-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cursor"; src: url("cursor-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --ink: #1a0f13; --ink-2: #2a1a20; --paper: #f4dcdd; --paper-2: #efc9cf; --text-on-ink: #f3dcdc; --thread: #c9687f; --rule: rgba(243, 220, 220, .28);
+  --letter-ink: #26151a; --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--ink); color: var(--text-on-ink); overflow: hidden; overscroll-behavior: none; font-family: "Pagella", Georgia, serif; }
+canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+canvas#gl:active { cursor: grabbing; }
+.mono { font-family: "Cursor", "Courier New", monospace; letter-spacing: .06em; }
+
+#top { position: fixed; top: calc(14px + var(--safe-t)); left: calc(18px + var(--safe-l)); right: 18px; display: flex; justify-content: space-between; font-size: 12px; text-transform: uppercase; pointer-events: none; color: var(--text-on-ink); transition: color .6s; }
+#top > * { pointer-events: auto; }
+.link { all: unset; font-family: "Cursor", monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.link:focus-visible, .tag:focus-visible { outline: 1px dashed var(--thread); outline-offset: 4px; }
+body.room #top { color: #5a3640; }
+
+#hint { position: fixed; left: calc(18px + var(--safe-l)); bottom: calc(96px + var(--safe-b)); margin: 0; max-width: 17rem; font-size: 12px; line-height: 1.5; opacity: 0; transition: opacity .8s; border-top: 1px solid var(--rule); padding-top: 8px; pointer-events: none; }
+#hint.on { opacity: .9; }
+body.room #hint { color: #5a3640; border-color: rgba(90, 54, 64, .3); }
+
+#loader { position: fixed; left: calc(18px + var(--safe-l)); right: 18px; bottom: calc(26px + var(--safe-b)); transition: opacity .6s; }
+#loader.done { opacity: 0; pointer-events: none; }
+.thread { height: 1px; width: 100%; background: linear-gradient(to right, var(--thread) calc(var(--p, 0) * 100%), transparent 0); position: relative; }
+.thread::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to right, var(--ink) 0 6px, transparent 6px 10px); }
+#loader p { margin: 10px 0 0; font-size: 12px; opacity: .8; }
+#nogl[hidden], #loader[hidden], #top[hidden] { display: none; }
+#nogl { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 2rem; text-align: left; font-size: 18px; line-height: 1.5; }
+
+/* The tag: a luggage-style paper tab. No glow, no lift. Stitched border, punched eyelet, a loop of thread. */
+.tag { --tag: #f1cfd4; position: fixed; left: calc(18px + var(--safe-l)); bottom: calc(26px + var(--safe-b)); display: grid; gap: 5px; text-align: left; border: 0; border-radius: 0; margin: 0; color: #2b171c; background: var(--tag); padding: 15px 22px 13px 44px; cursor: pointer; font-family: "Cursor", monospace;
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% 100%, 14px 100%, 0 calc(100% - 14px)); transform: rotate(-1.2deg); transform-origin: 18px 50%; transition: background-color .18s, transform .12s; touch-action: manipulation; min-height: 52px; }
+.tag::before { content: ""; position: absolute; left: 14px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--tag), 0 0 0 3px var(--thread); }
+.tag::after { content: ""; position: absolute; inset: 5px 5px 5px 5px; border: 1px dashed var(--thread); pointer-events: none; clip-path: polygon(0 11px, 11px 0, 100% 0, 100% 100%, 11px 100%, 0 calc(100% - 11px)); }
+.tag .t1 { font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+.tag .t2 { font-size: 10px; letter-spacing: .08em; color: #7b4a55; }
+.tag:hover { --tag: #ecc4cb; }
+.tag:active { transform: rotate(-.6deg) translateY(1px); --tag: #e6b9c2; }
+.tag[hidden] { display: none; }
+.tag.small { position: fixed; bottom: calc(22px + var(--safe-b)); left: auto; right: calc(18px + var(--safe-l)); padding: 12px 18px 10px 38px; min-height: 44px; }
+.tag.small::before { left: 12px; }
+body.room .tag { --tag: #f4dcdd; color: #2b171c; }
+
+#ver { position: fixed; right: 14px; bottom: calc(6px + var(--safe-b)); font-size: 9px; opacity: .38; pointer-events: none; }
+body.room #ver { color: #5a3640; }
+
+/* Letter inspector: same paper as the 3D sheet; crisp dark ink, crease shadows at the thirds. */
+#sheet { position: fixed; inset: 0; z-index: 5; display: block; opacity: 0; transition: opacity .55s; background: rgba(242, 214, 219, .0); }
+#sheet.on { opacity: 1; }
+#sheet[hidden] { display: none; }
+.scroll { position: absolute; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: calc(20px + var(--safe-t)) 14px 96px; touch-action: pan-y; display: flex; }
+.paper { position: relative; margin: auto; width: min(34rem, 100%); padding: clamp(30px, 7vw, 54px) clamp(24px, 6.5vw, 46px) clamp(36px, 8vw, 58px); color: var(--letter-ink); border-radius: 2px;
+  background:
+    linear-gradient(to bottom, transparent calc(33.33% - 18px), rgba(120, 70, 80, .13) calc(33.33% - 1px), rgba(255, 255, 255, .55) 33.33%, rgba(120, 70, 80, .10) calc(33.33% + 1px), transparent calc(33.33% + 18px)),
+    linear-gradient(to bottom, transparent calc(66.66% - 18px), rgba(120, 70, 80, .13) calc(66.66% - 1px), rgba(255, 255, 255, .55) 66.66%, rgba(120, 70, 80, .10) calc(66.66% + 1px), transparent calc(66.66% + 18px)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .25  0 0 0 0 .3  0 0 0 .13 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(160deg, #f8e4e4, #f2d3d8);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 24px 60px rgba(90, 40, 55, .35), 0 2px 6px rgba(90, 40, 55, .25); transform: rotate(-.35deg); }
+#letterText p { margin: 0 0 1.05em; font-size: clamp(18px, 4.9vw, 21px); line-height: 1.68; hyphens: manual; }
+#letterText p:last-child { margin-bottom: 0; font-style: italic; }
+#letterText .greet { font-family: "Chorus", "Pagella", serif; font-style: italic; font-size: 1.5em; line-height: 1; color: #1d0d12; }
+#letterText p.sign { margin-top: 1.4em; }
+
+@media (prefers-reduced-motion: reduce) { .tag, #sheet, #hint { transition: none; } }

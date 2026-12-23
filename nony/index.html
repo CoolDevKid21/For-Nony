@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1a0f13">
+<title>For Nony</title>
+<link rel="preload" href="pagella-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2.0.0-2026-12-23.0843">
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-label="A bouquet of flowers, then a gift box"></canvas>
+
+<header id="top"><span class="mono">For Nony</span><button id="sound" class="link mono" aria-pressed="true">Sound on</button></header>
+
+<p id="hint" class="mono" aria-live="polite"></p>
+
+<div id="loader"><div class="thread" id="thread"></div><p class="mono" id="loadlabel">Loading 0%</p></div>
+<div id="nogl" hidden><p>This page needs WebGL 2, which this browser isn't giving it. Try a recent Chrome, Safari or Firefox.</p></div>
+
+<button class="tag" id="tag" hidden><span class="t1" id="tagLabel">Begin</span><span class="t2 mono" id="tagSub">Starts the music</span></button>
+
+<section id="sheet" role="dialog" aria-modal="true" aria-label="The letter" hidden>
+  <div class="scroll" id="scroll"><article class="paper" id="paper"><div id="letterText"></div></article></div>
+  <button class="tag small" id="fold"><span class="t1">Fold it back</span></button>
+</section>
+
+<footer id="ver" class="mono"></footer>
+<script type="module" src="main.js?v=2.0.0-2026-12-23.0843"></script>
+</body>
+</html>
